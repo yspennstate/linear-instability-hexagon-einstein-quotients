@@ -1,0 +1,688 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,longtable,array,enumitem,graphicx}
+\usepackage[hidelinks,pdftitle={Linear instability of Einstein metrics on kCP2\#(2k+1)-CP2 for large k},pdfauthor={Yitzchak Shmalo}]{hyperref}
+\ifdefined\pdflinkmargin\else\newdimen\pdflinkmargin\fi
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+
+\newcommand{\bHH}{\mathbb H}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\CP}{\mathbb{CP}^2}
+\newcommand{\bCP}{\overline{\mathbb{CP}}{}^2}
+\newcommand{\dd}{\,d}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\dv}{div}
+\DeclareMathOperator{\diam}{diam}
+\DeclareMathOperator{\Ric}{Ric}
+\DeclareMathOperator{\Rm}{Rm}
+
+\title{Linear instability of the Einstein metrics on $k\CP\#(2k+1)\bCP$ for large $k$}
+\author{Yitzchak Shmalo\thanks{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Work done while in research partnership with Axia (BRAG Research Partnership). Email: \texttt{yitzchak.shmalo@mail.huji.ac.il}.}}
+\date{December 31, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Ozuch constructed Einstein metrics of positive scalar curvature on $k\CP\#(2k+1)\bCP$, $k\ge2$, together with
+Einstein quotients of them by free $\Z_{k+1}$-actions, and conjectured that these metrics are linearly unstable.
+We prove this for all sufficiently large $k$: each quotient, and hence its universal cover, carries a
+two-dimensional space of transverse traceless tensors on which the Einstein operator is negative. The proof passes
+to the complete Ricci-flat limit of the rescaled quotients, where the question becomes one about a harmonic map
+from a half cylinder to the hyperbolic plane. What is needed is that a second derivative of the renormalised
+energy of this map with respect to the lengths of its boundary rods is negative; for an explicit deformation we
+show that it is at most $-0.369$, with computer assistance, using interval arithmetic. No explicit bound for $k$
+is obtained.
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+
+An Einstein metric $g$ on a closed manifold is called \emph{linearly unstable}
+\phantomsection\label{def:unstable}if there is a transverse traceless symmetric $2$-tensor $\tau$ with
+\[
+\int\langle\nabla^*\nabla\tau-2\mathring R\tau,\tau\rangle\dd V<0,\qquad
+(\mathring R\tau)_{ij}=R_{ikjl}\tau_{kl}
+\]
+(see \cite[Chapters 4 and 12]{Besse}). Ozuch \cite{Ozuch} recently constructed Einstein metrics with positive
+scalar curvature on $\#k(S^2\times S^2)$ and on $k\CP\#(2k+1)\bCP$ for every $k\ge2$. He proved that the metrics of
+the first family are linearly unstable \cite[Proposition 6.3]{Ozuch}, using harmonic forms of both dualities and an
+orientation reversing isometry, and conjectured that all metrics of his paper are unstable
+\cite[Section 8]{Ozuch}. Here $\#$ denotes the connected sum. The metrics of the second family have the free quotients $Z^{(k)}$ by $\Z_{k+1}$ with
+$\Ric=3g$, $\pi_1=\Z_{k+1}$ and the rational homology of $\CP$ \cite[Corollary 6.5]{Ozuch}%
+\phantomsection\label{def:Zk}.
+The argument for the first family does not apply to the second one. The manifold $k\CP\#(2k+1)\bCP$ has signature
+$-(k+1)$ and so admits no orientation reversing isometry, and the quotients have $b_2=1$, hence harmonic two-forms
+of one duality only. Biquard and Ozuch \cite{BO} proved instability for compact conformally K\"ahler Einstein
+four-manifolds of nonnegative scalar curvature which are not half conformally flat; this does not apply here, since a
+compact K\"ahler surface carrying a metric of positive scalar curvature has $b_+=1$, while $k\CP\#(2k+1)\bCP$ has
+$b_+\ge2$ in both orientations. We prove the conjecture for the quotients when $k$ is large, by passing to the limit
+$k\to\infty$.
+
+\begin{theorem}\label{thm:main}
+There is $k_0$ such that for every $k\ge k_0$ the quotient $Z^{(k)}$ carries a two-dimensional space of transverse
+traceless tensors on which the quadratic form $\int\langle\nabla^*\nabla\tau-2\mathring R\tau,\tau\rangle$ is negative
+definite. Consequently the Einstein metric of \cite[Theorem 1.1]{Ozuch} on $k\CP\#(2k+1)\bCP$ is linearly unstable.
+\end{theorem}
+
+In words, for large $k$ the metric has two independent deformations, not coming from diffeomorphisms or conformal
+changes, along which the total scalar curvature at fixed volume increases to second order.
+
+The theorem uses \cite{Ozuch}, which is recent and not yet published, for the construction and for the description of the
+limits; the statements used are listed in Section~\ref{sec:limit}. The sign in Section~\ref{sec:sign} is proved by
+computer. The number $k_0$ is not explicit.
+
+The idea is as follows. Rescaled by its maximal curvature, $Z^{(k)}$ converges to a complete Ricci-flat four-manifold
+$X$ with a two-torus action, described by a harmonic map $\Phi_0$ from a half cylinder into the hyperbolic plane with
+three boundary rods of equal length. The map $\Phi_0$ minimises a renormalised energy. Changing the lengths of the
+rods changes the energy, and the second derivative at equal lengths turns out to be negative in every direction that
+preserves the total length (Sections~\ref{sec:energy}--\ref{sec:sign}). A deformation of the rod lengths is a compactly
+supported perturbation of the metric on $X$, and negativity of the energy means that the second variation of the total
+scalar curvature is positive on it. Section~\ref{sec:transfer} turns this into destabilising transverse traceless
+tensors on $Z^{(k)}$ for large $k$, using that $\diam Z^{(k)}$ tends to $\pi/3$.
+
+The main estimate is that, for the deformation $V$ of Section~\ref{sec:moving},
+\[
+q(V)\le-0.369
+\]
+(Theorem~\ref{thm:sign}), where $q(V)$ is the second derivative of the energy along $V$. The map $\Phi_0$ is not
+known explicitly. The estimate follows from its minimality, a lower bound for the minimal energy given by a convex
+discrete problem, and an explicit comparison map. Since the energy and the Einstein
+action differ in sign on torus invariant perturbations of this kind, a minimum of the energy at moving boundary data
+produces a direction of instability.
+
+\section{The limit space}\label{sec:limit}
+
+We use the following facts from \cite{Ozuch}, all for the second family (the \emph{hexagon} case).
+
+\begin{enumerate}[label=(\alph*)]
+\item With $\Lambda_k=\max|\Rm(g_{Z^{(k)}})|$\phantomsection\label{def:Lk} one has $\Lambda_k\to\infty$, and for suitable
+points $c_k$ the manifolds $(Z^{(k)},\Lambda_kg_{Z^{(k)}},c_k)$ converge smoothly on compact sets to a complete Ricci-flat
+manifold $(X,g_X,c)$ with an effective isometric action of $T^2$ \cite[Theorem 7.5]{Ozuch}.
+\item $\diam(Z^{(k)},g_{Z^{(k)}})\to\pi/3$ \cite[Theorem 7.1 and Remark 7.4]{Ozuch}.
+\item On the principal part of $X$ \cite[Lemma 7.9]{Ozuch}, \phantomsection\label{def:gX}
+\begin{equation}\label{eq:gX}
+g_X=e^{2\nu}(d\rho^2+dz^2)+\rho\,\Phi_{0,ij}\,d\phi_i\,d\phi_j ,
+\end{equation}
+where $\rho>0$, $z\in\R/L\Z$, the matrix $\Phi_0$ is symmetric positive definite of determinant one, and
+\begin{equation}\label{eq:weyl}
+\partial_\rho\nu=-\frac1{4\rho}+\frac\rho4\big(|\partial_\rho\Phi_0|^2-|\partial_z\Phi_0|^2\big),\qquad
+\partial_z\nu=\frac\rho2\langle\partial_\rho\Phi_0,\partial_z\Phi_0\rangle .
+\end{equation}
+The map $\Phi_0$ is harmonic for the axisymmetric measure,
+\begin{equation}\label{eq:harm}
+\rho^{-1}\nabla_\rho(\rho\,\partial_\rho\Phi_0)+\nabla_z\partial_z\Phi_0=0,
+\end{equation}
+and satisfies $|D\Phi_0|\le\rho^{-1}$ \cite[(7.14)]{Ozuch} and $|D\Phi_0|=O(\rho^{-2})$ as $\rho\to\infty$
+\cite[proof of Theorem 7.5]{Ozuch}.
+\end{enumerate}
+
+Here $\bHH$\phantomsection\label{def:H} is the space of positive symmetric $2\times2$ matrices of determinant one with the
+metric $\frac12\tr((\Phi^{-1}d\Phi)^2)$, which is the hyperbolic plane of curvature $-1$, and all norms of derivatives of
+maps into $\bHH$ are taken in this metric.
+
+The boundary $\rho=0$ of the orbit space consists of three rods of length $L/3$ with rod vectors
+$v_0=e_1$, $v_1=e_1+e_2$, $v_2=e_2$\phantomsection\label{def:vj}, in cyclic order, and the isometries of $Z^{(k)}$ give in the
+limit $\Phi_0(\rho,z+L/3)=A\cdot\Phi_0(\rho,z)$, where $A\cdot\Phi=A^{-T}\Phi A^{-1}$ and
+$A=\begin{pmatrix}1&-1\\1&0\end{pmatrix}$ \cite[Theorem 7.5(b), (7.15)]{Ozuch}. Multiplying $g_X$ by the constant $3/L$
+replaces $L$ by $3$, so we assume $L=3$, replace $\Lambda_k$ by $3\Lambda_k/L$, and choose the origin of $z$ so that the
+$j$-th rod is $I_j=(j-\tfrac12,j+\tfrac12)$\phantomsection\label{def:Ij}. On $I_j$ the Gram matrix $\rho\Phi_0$ of the Killing
+fields extends smoothly to the axis and degenerates on $v_j$, and at a corner between two rods there are coordinates
+$x,y\ge0$ with $\rho=xy$ and $z-z_c=\pm\frac12(y^2-x^2)$ in which $\rho\Phi_0=C\hat GC$, $C=\operatorname{diag}(x,y)$, with
+$\hat G$ smooth and positive definite \cite[(2.20), (2.21) and Lemma 7.9]{Ozuch}.
+
+Let $o\in\bHH$\phantomsection\label{def:o} be the matrix of the form $\frac{2}{\sqrt3}(m^2-mn+n^2)$, which is fixed by $A$, and let
+\phantomsection\label{def:beta}
+\[
+\beta_j(\Phi)=\log\Phi(v_j,v_j)-\log\frac{2}{\sqrt3}.
+\]
+Each $\beta_j$ is a Busemann function of $\bHH$: it is convex, $|\nabla\beta_j|=1$, and $\beta_j(o)=0$. The action of $A$
+permutes $\beta_0,\beta_1,\beta_2$ cyclically. The three ideal points of the $\beta_j$ form an ideal triangle with centre
+$o$. There is an isometry of $\bHH$ onto the upper half plane $\{x+iy\}$ that sends $o$ to $i$ and the ideal points of
+$\beta_0,\beta_1,\beta_2$ to $\infty,-1/\sqrt3,1/\sqrt3$; the programs work there.
+
+\section{The energy}\label{sec:energy}
+
+We write $u=\log\rho$\phantomsection\label{def:u}, so that $\Phi_u=\rho\,\partial_\rho\Phi$. Let $\Phi:(0,\infty)\times\R/3\Z\to\bHH$ be
+locally Lipschitz. In what follows $C$ is a constant which may change from line to line. For $a\in\R$ put \phantomsection\label{def:F}
+\begin{equation}\label{eq:Fa}
+F_a(\Phi)=\int_{u>a}\big(|\Phi_u|^2+e^{2u}|\Phi_z|^2\big)\dd u\dd z+2\sum_{j}\int_{I_j}\beta_j(\Phi(e^a,z))\dd z-3a .
+\end{equation}
+Since $|\nabla\beta_j|=1$, for real numbers $a<b$
+\begin{equation}\label{eq:mono}
+F_a(\Phi)-F_b(\Phi)=\int_a^b\!\!\int\big(|\Phi_u-\nabla\beta_j(\Phi)|^2+e^{2u}|\Phi_z|^2\big)\dd z\dd u\ge0,
+\end{equation}
+where $j$ is the index of the rod containing $z$. So $F_a$ increases as $a$ decreases, and we set
+$F(\Phi)=\lim_{a\to-\infty}F_a(\Phi)\in(-\infty,\infty]$. The same formulas with other rod intervals define the energy for
+other rod lengths.
+
+\begin{proposition}\label{prop:min}
+$F(\Phi_0)$ is finite, and $F(\Phi)\ge F(\Phi_0)$ for every locally Lipschitz $\Phi$.
+\end{proposition}
+
+\begin{proof}
+\emph{Finiteness.} For $u>0$ we have $|\Phi_{0,u}|^2+e^{2u}|\Phi_{0,z}|^2\le Ce^{-2u}$. Between $u=a<0$ and $u=0$ the bound
+$|D\Phi_0|\le\rho^{-1}$ gives a bulk energy at most $-3a$. On the interior of $I_j$ the Gram matrix vanishes to second order
+on $v_j$, so $\beta_j(\Phi_0(\rho,z))=\log\rho+O(1)$. At a corner, on the side where $x$ collapses, $xy=\rho=e^a$ and
+$y^2=s+\sqrt{s^2+\rho^2}\ge2s$, where $s=|z-z_c|$, and $\Phi_0(v_j,v_j)$ is comparable to $x^2/\rho=\rho/y^2$; hence
+$\beta_j(\Phi_0)\le\log\rho-\log(2s)+C$, and similarly on the other side. As $\log s$ is integrable,
+$2\sum_j\int_{I_j}\beta_j(\Phi_0(e^a,z))\dd z\le 6a+C$. Adding the terms, $F_a(\Phi_0)\le C$ for all $a$.
+
+\emph{Minimality.}\phantomsection\label{def:xi} Let $F(\Phi)<\infty$ and let $\xi=\log_{\Phi_0}\Phi$ be the field along $\Phi_0$ with $\exp_{\Phi_0}\xi=\Phi$.
+The energy density along the geodesic homotopy from $\Phi_0$ to $\Phi$ is convex, and $\beta_j$ is convex. Integrating the
+first of these over $a<u<b$ and using \eqref{eq:harm}, which reads $\nabla_u\Phi_{0,u}+e^{2u}\nabla_z\Phi_{0,z}=0$, one finds
+\[
+F_a(\Phi)\ge F^b_a(\Phi_0)+2\int\langle\Phi_{0,u},\xi\rangle\dd z\Big|_{u=b}
+-2\int\langle\Phi_{0,u}-\nabla\beta_j(\Phi_0),\xi\rangle\dd z\Big|_{u=a},
+\]
+where $F_a^b(\Phi_0)$ is $F_a(\Phi_0)$ with the bulk integral restricted to $u<b$. Here $|\xi|=d(\Phi_0,\Phi)$.
+
+We bound $\delta(u,z)=d(\Phi_0,\Phi)$. Write $\omega_0=\Phi_{0,u}-\nabla\beta_j(\Phi_0)$ and $\omega_1=\Phi_u-\nabla\beta_j(\Phi)$. Because
+$\beta_j$ is convex, the flow of $\nabla\beta_j$ does not contract distances, so $\partial_u\delta\ge-|\omega_0|-|\omega_1|$.
+By \eqref{eq:mono} both $\omega_0$ and $\omega_1$ are square integrable on $u<a_0$. By Minkowski's and the Cauchy--Schwarz
+inequality, $\|\delta(a,\cdot)\|_{L^2(dz)}\le\|\delta(a_0,\cdot)\|_{L^2}+\sqrt{a_0-a}\,(\|\omega_0\|+\|\omega_1\|)$ for $a<a_0$.
+At the upper end $\Phi_0$ is bounded and $\int|\Phi_u|^2<\infty$, so $\|\delta(b,\cdot)\|_{L^2(dz)}=O(\sqrt b)$.
+
+Since $\|\omega_0(a,\cdot)\|^2_{L^2(dz)}$ is integrable near $-\infty$, there are $a_n\to-\infty$ with
+$|a_n|\,\|\omega_0(a_n,\cdot)\|^2_{L^2}\to0$, and along them the boundary term at $a$ tends to zero. The boundary term at $b$
+is at most $2\|\Phi_{0,u}(b,\cdot)\|_{L^2}\|\delta(b,\cdot)\|_{L^2}=O(e^{-b}\sqrt b)$. Letting $a_n\to-\infty$ and $b\to\infty$
+gives $F(\Phi)\ge F(\Phi_0)$.
+\end{proof}
+
+\begin{lemma}\label{lem:quant}
+For every locally Lipschitz $\Phi$ with $F(\Phi)<\infty$,
+\[
+F(\Phi)-F(\Phi_0)\ge\frac56\,\|d\Phi-\Pi\,d\Phi_0\|^2 ,
+\]
+where $\Pi$ is parallel transport along the geodesic from $\Phi_0(x)$ to $\Phi(x)$,
+$d\Phi=(\Phi_u,e^u\Phi_z)$, and $\|\cdot\|$ is the $L^2(du\,dz)$ norm.\phantomsection\label{def:dPhi}
+\end{lemma}
+
+\begin{proof}
+Let $g_s(x)$ be the point at fraction $s$\phantomsection\label{def:gs} on the geodesic from $\Phi_0(x)$ to $\Phi(x)$, of length $l(x)$, and
+$e_s=|dg_s|^2$. Then $e_s$ is convex in $s$, and so is $F(g_s)=\sup_aF_a(g_s)$, which is finite for $s\in[0,1]$. Put
+$d_s=se_1+(1-s)e_0-e_s\ge0$. Convexity of the $\beta_j$ gives $F_a(g_s)\le(1-s)F_a(g_0)+sF_a(g_1)-\int_{u>a}d_s$,
+and letting $a\to-\infty$, $F(g_s)\le(1-s)F(\Phi_0)+sF(\Phi)-\int d_s$. Since $F(g_s)\ge F(\Phi_0)$ by
+Proposition~\ref{prop:min}, $F(\Phi)-F(\Phi_0)\ge\int d_s/s$. As $s\downarrow0$ the integrand increases to
+$e_1-e_0-e_0'$, so $F(\Phi)-F(\Phi_0)\ge\int(e_1-e_0-e_0')$.
+
+Let $J_s$ be the derivative of $g_s$ in a coordinate direction. It remains to show pointwise that
+$e_1-e_0-e_0'\ge\frac56|J_1-\Pi J_0|^2$. $J_s$ is a Jacobi field. Its tangential part is affine in $s$, and for it equality holds with the constant $1$.
+Its normal part satisfies $J''=l^2J$. With $\xi_0=J_0$, $\xi_1=J_1$ in a parallel frame and $k=l/\sinh l$,
+\[
+e_1-e_0-e_0'=|\xi_1|^2+(2l\coth l-1)|\xi_0|^2-2k\langle\xi_0,\xi_1\rangle .
+\]
+This minus $\kappa|\xi_1-\xi_0|^2$ is nonnegative for all $\xi_0,\xi_1$ exactly when $\kappa\le1-(1-k)^2/(2l\tanh(l/2))$, so
+$\kappa=\frac56$ is admissible if $(1-k)^2\le r(l)$, where $r(l)=l\tanh(l/2)/3$. Both sides increase with $l$. For
+$l\le2$ use $1-k\le l^2/6$ and $\tanh t\ge t/(1+t^2/3)$, which reduce the inequality to $l^2(1+l^2/12)\le6$. For
+$2\le l\le2.6$ we have $(1-k(2.6))^2<0.375<r(2)$; for $2.6\le l\le3.32$ we have $(1-k(3.32))^2<0.578<0.74<r(2.6)$; and
+for $l\ge3.32$ we have $r(l)\ge1$.
+\end{proof}
+
+\section{Moving the rods}\label{sec:moving}
+
+Let $V=(Y,Z)$\phantomsection\label{def:V} be a Lipschitz vector field on the half cylinder with $Y=0$ and $Z$ independent of
+$\rho$ for $\rho<\rho_1$, and $V=0$ for $\rho\ge R_0$. For small $t$ the map $\psi_t=\mathrm{id}+tV$ is bi-Lipschitz and moves
+the corners by $t\,Z(0,z_c)$. Thus $\Phi_0\circ\psi_t^{-1}$ is a competitor for the energy $F^{(t)}$ with the new rod
+lengths. Put $q(V)=\frac{d^2}{dt^2}F^{(t)}(\Phi_0\circ\psi_t^{-1})\big|_{t=0}$\phantomsection\label{def:q}.
+
+\begin{proposition}\label{prop:q}
+With $P_1=\Phi_{0,u}$, $P_2=\rho\,\Phi_{0,z}$, \phantomsection\label{def:P}
+$\alpha=\partial_\rho Y$, $\beta=\partial_zY$, $\gamma=\partial_\rho Z$, $\delta=\partial_zZ$ and $\eta=Y/\rho$,
+\phantomsection\label{def:abc}
+\begin{equation}\label{eq:q}
+q(V)=\int\sum_{a,b=1}^2M_{ab}\langle P_a,P_b\rangle\dd u\dd z ,
+\end{equation}
+where \phantomsection\label{def:M}
+\begin{align*}
+M_{11}&=2\big[(\alpha-\eta)(\alpha-\delta)+\beta(\beta+\gamma)\big],\qquad
+M_{22}=2\big[(\delta-\eta)(\delta-\alpha)+\gamma(\gamma+\beta)\big],\\
+M_{12}&=M_{21}=2\big[(\alpha-\eta)\gamma+(\delta-\eta)\beta\big].
+\end{align*}
+\end{proposition}
+
+\begin{proof}
+\phantomsection\label{def:Dt}In the old variables the bulk energy density of $\Phi_0\circ\psi_t^{-1}$ is
+$(1+t\eta)\det D_t\,\tr(D_t^{-1}D_t^{-T}H)\dd u\dd z$, where $D_t=D\psi_t=I+t\Theta$ with $\Theta=\left(\begin{smallmatrix}\alpha&\beta\\
+\gamma&\delta\end{smallmatrix}\right)$ and $H_{ab}=\langle P_a,P_b\rangle$. Near the axis the boundary term becomes
+$2\sum_j\int_{I_j}\beta_j(\Phi_0(e^a,z))(1+t\,\partial_zZ)\dd z$, which is linear in $t$. Expanding to second order in $t$
+gives \eqref{eq:q} with
+$\frac12M=\Theta^2+(\Theta^T)^2+\Theta\Theta^T-(\tr\Theta+\eta)(\Theta+\Theta^T)+(\det\Theta+\eta\tr\Theta)I$, which
+has the stated entries.
+Near the axis only $M_{22}=2\delta^2$ is nonzero, and $\int|P_2|^2$ is finite there by Proposition~\ref{prop:min}, so the
+integral converges.
+\end{proof}
+
+We now fix the deformation $V$ stored in the file \texttt{cert.npz}\phantomsection\label{def:cert}. It is bilinear in $(\rho,z)$
+between the radii $\rho=e^{u}$, $u\in\{-7,-6,-5,-4,-3,-\tfrac94,-\tfrac{13}8,-\tfrac98,-\tfrac34,-\tfrac7{16},-\tfrac3{16},
+\tfrac1{16},\tfrac5{16},\tfrac12,\tfrac{11}{16}\}$, and the points $z\in\frac18\Z$. It vanishes for $\rho\ge
+e^{11/16}$, has $Y=0$ and $Z$ independent of $\rho$ near the axis, and moves the three corners $\tfrac12,\tfrac32,\tfrac52$
+by $\tfrac12,0,-\tfrac12$. So the rod lengths change by $(1,-\tfrac12,-\tfrac12)\,t$. The deformation is shown in Figure~\ref{fig:field}.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.92\textwidth]{fig_field.pdf}
+\caption{The components $Y$ (top) and $Z$ (bottom) of the deformation $V$ of Section~\ref{sec:moving} over one period,
+with $u=\log\rho$. Below $u=-7$ one has $Y=0$ and $Z$ is independent of $u$. The marks at $z=\frac12,\frac32,\frac52$
+are the corners, which are moved by $\frac12,0,-\frac12$.}\label{fig:field}
+\end{figure}
+
+\section{The sign}\label{sec:sign}
+
+We show that the deformation of Section~\ref{sec:moving} has negative second derivative of the energy.
+
+\begin{theorem}\label{thm:sign}
+For the deformation $V$ of Section~\ref{sec:moving}, $q(V)\le-0.369$.
+\end{theorem}
+
+The proof compares $\Phi_0$, which is not known explicitly, with an explicit map $\tilde\Phi$ whose energy is close to the
+minimum.
+
+\subsection{Splitting}\label{sec:split}
+\phantomsection\label{def:Atil}Let $\tilde\Phi$ be a competitor with finite energy and $A=(A_1,A_2)$ any field of vectors of $\R^2$, measured in an
+orthonormal frame of $T_{\tilde\Phi}\bHH$. With $\Pi$ as in Lemma~\ref{lem:quant}, set $E_a=\Pi P_a-A_a$. Parallel
+transport preserves inner products, so
+\[
+q(V)=\int\langle MA,A\rangle+2\int\langle MA,E\rangle+\int\sum M_{ab}\langle E_a,E_b\rangle .
+\]
+We take $A=0$ for $u<-12$, where $M_{11}=M_{12}=0$. So only $E_2$ enters below $u=-12$, and we let $\|E\|^2$ be the integral
+of $|E_1|^2+|E_2|^2$ over $u>-12$ plus that of $|E_2|^2$ over $u<-12$. Let $\mu_M$\phantomsection\label{def:mu} be the
+supremum of the largest eigenvalue of $M$, or zero if that is negative, and let $\delta_*^2$\phantomsection\label{def:delta}
+be $\int_{u>-12}|d\tilde\Phi-A|^2+\int_{u<-12}e^{2u}|\tilde\Phi_z|^2$. If $L\le F(\Phi_0)$ and $U\ge F(\tilde\Phi)$,
+\phantomsection\label{def:LU} then Lemma~\ref{lem:quant} gives $\|E\|\le\sqrt{6(U-L)/5}+\delta_*=:e_*$ and therefore
+\phantomsection\label{def:e}
+\begin{equation}\label{eq:bound}
+q(V)\le\int\langle MA,A\rangle+2\,\|MA\|\,e_*+\mu_M\,e_*^2 .
+\end{equation}
+
+\subsection{The upper bound}\label{sec:upper}
+\phantomsection\label{def:upper}Take the mesh $u_i=-12+i/16$, $0\le i\le226$, and $342$ nodes in $z$ over one period, refined dyadically towards the
+corners (smallest step about $2.6\cdot10^{-4}$). The map $\tilde\Phi$ is linear in $(x,\log y)$ of the upper half plane on
+the two triangles of each cell, with nodal values from \texttt{cert.npz}; on the top row and above it is the point $i$.
+Since $|\tilde\Phi_u|^2=(\partial_u\log y)^2+y^{-2}(\partial_ux)^2$, the energy is a sum of integrals of exponentials of linear
+functions over triangles, each enclosed by Taylor's formula with remainder. On $u=-12$ the term $\beta_0=-\log y$ is
+integrated exactly, and $\beta_1,\beta_2$ by midpoint values with an explicit error bound.
+
+Below $u=a=-12$ let $p(z)=\tilde\Phi(a,z)$\phantomsection\label{def:p}, $s=a-u$, and move from $p(z)$ along the unit speed geodesic ray to the ideal
+point of the rod containing $z$ for the time $s\,\chi$, where $\chi=\min(1,|z-c|e^{s}/e^{a})$ and $c$ is the nearest
+corner. This is continuous at the corners, and
+$F(\tilde\Phi)-F_a(\tilde\Phi)=\int\!\!\int_0^\infty(\partial_s(s\chi)-1)^2\dd s\dd z+\int_{u<a}e^{2u}|\tilde\Phi_z|^2$.
+On the sets $|z-c|<e^{a-s}$ we have $\partial_s(s\chi)=\chi(1+s)$ and $(\partial_s(s\chi)-1)^2\le\chi^2(1+s)^2+1$; outside
+them the first integrand vanishes. Direct integration bounds the first term by $7e^a$ per corner. Since the flow towards an
+ideal point does not expand, $|\tilde\Phi_z|^2\le2|p'|^2+2(\partial_z(s\chi))^2$, and the second term is at most
+$24e^a+e^{2a}\int|p'|^2$. Hence
+\begin{equation}\label{eq:ext}
+F(\tilde\Phi)\le F_a(\tilde\Phi)+45e^{a}+e^{2a}\int|p'|^2\dd z .
+\end{equation}
+
+\subsection{The lower bound}\label{sec:lower}
+Let $\Phi$ be any map with finite energy. Use cells $[u_i,u_{i+1}]\times[z_j,z_j+h_j]$\phantomsection\label{def:hj},
+$0\le i\le225$, and let $\mu_i$ be the probability measure on $[u_i,u_{i+1}]$ with density proportional to $e^{2u}$, and
+$Z_i=\int_{u_i}^{u_{i+1}}e^{2u}\dd u$. Let $q_{ij}$\phantomsection\label{def:qij} be the barycentre in $\bHH$ of $\Phi$ on the
+cell for $\mu_i\otimes dz/h_j$. Barycentres in a nonpositively curved space contract Wasserstein distance and satisfy
+Jensen's inequality \cite[Theorems 6.3 and 6.2]{Sturm}. We use this three times, with $H=1/16$.
+
+\emph{Differences in $u$.} The measure $\mu_{i+1}$ is $\mu_i$ translated by $H$. Coupling $u$ with $u+H$ gives
+$d(q_{ij},q_{i+1,j})^2\le H\int\!\int\!\int_u^{u+H}|\Phi_u|^2\dd t\,\mu_i(du)\,dz/h_j$. Adding over $i$, the weight at a
+point $t$ of the cell $m\ge1$ is $\mu_m(\{u<t\})+\mu_{m-1}(\{u>t-H\})\le1$, and in the first cell it is
+$m(t)=\mu_0([u_0,t])$. Hence $\sum_i(h_j/H)\,d(q_{ij},q_{i+1,j})^2\le\int_{\text{column }j}|\Phi_u|^2m(t)\dd t\dd z$,
+with $m=1$ above the first cell.
+
+\emph{Differences in $z$.}\phantomsection\label{def:cj} Couple the cells $j$ and $j+1$ by $s\mapsto(z_j+sh_j,z_{j+1}+sh_{j+1})$, a segment of length
+$h_j+s(h_{j+1}-h_j)$. A point of cell $j$ at relative position $s$ then receives the weight
+$w_j(s)=h_js+(h_{j+1}-h_j)s^2/2$ from the pair $(j,j+1)$ and $K_{j-1}(s)=h_{j-1}(1-s)-h_{j-1}(1-s^2)/2+h_j(1-s^2)/2$ from
+the pair $(j-1,j)$. The program chooses numbers $c_j>0$ with $c_jw_j+c_{j-1}K_{j-1}\le1$ on $[0,1]$, and then
+$\sum_jZ_ic_j\,d(q_{ij},q_{i,j+1})^2\le\int_{\text{row }i}e^{2u}|\Phi_z|^2\dd u\dd z$.
+
+\emph{The boundary.} By the $u$-part of $F_a$ we mean
+$\int_{u>a}|\Phi_u|^2\dd u\dd z+2\sum_j\int_{I_j}\beta_j(\Phi(e^a,z))\dd z-3a$, that is, \eqref{eq:Fa} without the
+$z$-energy. It also increases as $a$ decreases, so it is at least its average over $a$ with
+respect to $\mu_0$; only this part is averaged, and the $z$-energy is kept whole. Jensen's inequality bounds the boundary term below by $2\sum_jh_j\beta_j(q_{0j})-3\bar x$, where
+$\beta_j$ is that of the rod containing the cell and $\bar x=\int u\,\mu_0(du)$\phantomsection\label{def:xbar}.
+
+Adding, $F(\Phi)\ge G(q)$\phantomsection\label{def:G}, where
+\[
+G(q)=\sum_{u\text{-edges}}\frac{h_j}H d^2+\sum_{z\text{-edges}}Z_ic_j\,d^2+2\sum_jh_j\,\beta_j(q_{0j})-3\bar x .
+\]
+$G$ is geodesically convex in the array $q$. So its minimiser $q^*$ satisfies
+$G(q^*)\ge G(q)-\sum_k|\nabla_kG(q)|\,d(q_k,q_k^*)$ for every array $q$; we take for $q$ a numerical minimiser stored in
+\texttt{cert.npz}. It remains to bound $d(q_k^*,o)$. \phantomsection\label{def:coer}Write $G=\mathcal E+\mathcal B-3\bar x$ with $\mathcal B$ the boundary sum,
+and $\mathcal V=G(q)+3\bar x+4\log2$, so that $\mathcal E(q^*)+\mathcal B(q^*)\le\mathcal V-4\log2$. Fix a row $i_*$ and let
+$p=q^*_{i_*0}$. Going up the column $j$ and then along the row $i_*$,
+$d(q^*_{0j},p)\le\sqrt{i_*H\,\mathcal E_j/h_j}+\sqrt{R_*\mathcal E}$, where $\mathcal E_j$ is the $u$-edge energy of column $j$,
+$\sum_j\mathcal E_j\le\mathcal E$, and $R_*=\sum_j1/(Z_{i_*}c_j)$. In the disc model centred at $o$ one has
+$\prod_j|p-w^j|=|1-p^3|$ for the three cube roots of unity $w^j$, and this gives
+$\beta_0+\beta_1+\beta_2\ge d(\cdot,o)-2\log2$. Since $\beta_j$ is $1$-Lipschitz and the $h_j$ of one rod add to $1$,
+the Cauchy--Schwarz inequality gives $\mathcal B\ge2d(p,o)-4\log2-2K_*\sqrt{\mathcal E}$ with
+$K_*=\sqrt{3i_*H}+3\sqrt{R_*}$. Hence $S=\sqrt{\mathcal E}$ obeys $S^2-2K_*S+2d(p,o)\le\mathcal V$, so
+$S\le S_*=K_*+\sqrt{K_*^2+\mathcal V}$ and $d(p,o)\le(\mathcal V+K_*^2)/2$, and then
+$d(q^*_{ij},o)\le d(p,o)+\sqrt{R_*}\,S_*+\sqrt{226H/h_j}\,S_*$. The resulting bound is large, but the gradient of $G$ at the
+stored array is about $5\cdot10^{-11}$, so the correction is small. The same coercivity shows that a minimiser exists.
+
+\subsection{The numbers}\label{sec:numbers}
+The field $A$ is the mean over the two triangles of each cell of the derivative of the stored map (any $A$ is allowed). The
+integrals of $\langle MA,A\rangle$ and $|MA|^2$ are closed formulas in $u$ and $z$, and $\mu_M$ is an interval evaluation on a
+$4\times4$ subdivision of every cell. The program \texttt{verify.py} computes all quantities with outward rounded double
+precision arithmetic, assuming that \texttt{exp}, \texttt{log} and \texttt{arsinh} are accurate to four units in the last place,
+and uses nothing from \texttt{cert.npz} except as input data. A second program, \texttt{check\_impl2.py}, proves the same
+inequality \eqref{eq:bound} with its own quadratures and its own choice of $A$; its interval arithmetic assumes the same
+three functions accurate to eight units in the last place.
+
+\begin{center}
+\begin{tabular}{lcc}
+quantity & \texttt{verify.py} & \texttt{check\_impl2.py}\\ \hline
+$L\le F(\Phi_0)$ & $3.664095$ & $3.664276$\\
+$U\ge F(\tilde\Phi)$ & $3.680167$ & $3.679405$\\
+$\delta_*^2\le$ & $0.005877$ & $0.000951$\\
+$\int\langle MA,A\rangle\le$ & $-0.951530$ & $-0.950740$\\
+$\|MA\|^2\le$ & $0.644880$ & $0.646184$\\
+$\mu_M\le$ & $5.0786$ & $3.6171$\\
+right side of \eqref{eq:bound} $\le$ & $-0.3694$ & $-0.5854$
+\end{tabular}
+\end{center}
+
+Either column proves Theorem~\ref{thm:sign}. The map $\tilde\Phi$ is drawn in Figure~\ref{fig:map}.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.92\textwidth]{fig_map.pdf}
+\caption{The distance in $\bHH$ from the comparison map $\tilde\Phi$ to the centre $o$, over one period. Along each rod the map
+runs off towards the ideal point of that rod as $u$ decreases, more slowly near the corners (marked); for large $u$ it
+equals $o$.}\label{fig:map}
+\end{figure}
+
+\subsection{All directions}\label{sec:all}
+Let $V_0=V$ and let $V_1,V_2$ be its translates by $z\mapsto z+1$, $z\mapsto z+2$, and $V_c=c_0V_0+c_1V_1+c_2V_2$%
+\phantomsection\label{def:Vc}.
+
+\begin{corollary}\label{cor:all}
+If $c_0+c_1+c_2=0$, then $q(V_c)\le\frac32q(V)\,|c|^2\le-0.55\,|c|^2$.
+\end{corollary}
+
+\begin{proof}
+Since $\Phi_0(\rho,z+1)=A\cdot\Phi_0(\rho,z)$, $q$ is unchanged by translating the deformation by $1$. So
+$q(V_c)=q(V)\,|c|^2+2B\,(c_0c_1+c_1c_2+c_2c_0)$ for a constant $B$. The deformation $V_0+V_1+V_2$ moves no corner, so
+$q(V_0+V_1+V_2)\ge0$ by Proposition~\ref{prop:min}. Thus $3q(V)+6B\ge0$, that is $B\ge-q(V)/2$. When the $c_i$ add to
+zero, $2(c_0c_1+c_1c_2+c_2c_0)=-|c|^2$ and so $q(V_c)=(q(V)-B)|c|^2\le\frac32q(V)\,|c|^2$.
+\end{proof}
+
+\section{From the limit to the quotients}\label{sec:transfer}
+
+For a metric $g$ on a four-manifold and a constant $\varepsilon\ge0$ consider $\int(R_g-6\varepsilon)\dd V_g$, where $R_g$ is the
+scalar curvature. An Einstein metric with $\Ric=3\varepsilon g$ is a critical point, and we write $Q_\varepsilon(h)$
+\phantomsection\label{def:Q} for the second variation in a direction $h$. For transverse traceless $\tau$,
+\[
+Q_\varepsilon(\tau)=-\tfrac12\int\langle\nabla^*\nabla\tau-2\mathring R\tau,\tau\rangle\dd V
+\]
+\cite[Theorem 4.60]{Besse}, so instability means $Q_\varepsilon(\tau)>0$ for some $\tau$.
+
+\subsection{The perturbation on $X$}\label{sec:pert}
+Fix $c$ with $\sum c_i=0$.\phantomsection\label{def:fd} First we make $V$ smooth: replace $Z(\rho,z)$ by $Z(\rho,f_d(z))$, where $f_d$ is nondecreasing with
+slope at most $2$, constant near each corner within distance $d$ and equal to $z$ farther than $2d$ from the corners, and
+mollify at scale $d/10$, extending evenly across $\rho=0$. The derivatives stay bounded and converge almost everywhere, so
+$q$ changes by $o(1)$ as $d\to0$ and Corollary~\ref{cor:all} holds with $-0.5$ in place of $-0.55$. From now on $V_c=(Y,\zeta)$
+is smooth, $\zeta$ is constant near each corner and independent of $\rho$ near the axis, and $Y=0$ near the axis.
+
+Let $N=-\frac Y2\,\Phi_0^{-1}\partial_\rho\Phi_0$\phantomsection\label{def:N}, an $\mathfrak{sl}(2,\R)$-valued smooth function
+supported away from the axis, so that $\frac{d}{dt}e^{tN^T}\Phi_0e^{tN}=-Y\partial_\rho\Phi_0$ at $t=0$. Let
+\phantomsection\label{def:gt}
+\[
+g_t=e^{2\nu}\big(d\rho^2+d(z+t\zeta)^2\big)+\rho\,\big(e^{tN^T}\Phi_0e^{tN}\big)_{ij}\,d\phi_i\,d\phi_j .
+\]
+These are smooth metrics on $X$ which agree with $g_X$ for $\rho\ge R_0$ and near the corners, and $h_0=\partial_tg_t|_{t=0}$
+has compact support.
+
+\begin{proposition}\label{prop:sv}
+$Q_0(h_0)=-2\pi^2q(V_c)>0$.
+\end{proposition}
+
+\begin{proof}
+\phantomsection\label{def:w}In the coordinates $(\rho,w)$, $w=z+t\zeta$, $g_t$ has the form \eqref{eq:gX} with $\nu_t(\rho,w)=\nu(\rho,z)$ and
+$\Phi_t(\rho,w)=e^{tN^T}\Phi_0e^{tN}$. For a metric $e^{2\mu}(d\rho^2+dw^2)+\rho\,\Psi\,d\phi\,d\phi$ the scalar curvature is
+$R=e^{-2\mu}\big(-2\Delta\mu+\frac1{2\rho^2}-\frac12|D\Psi|^2\big)$, with $\Delta=\partial_\rho^2+\partial_w^2$, and
+$dV=e^{2\mu}\rho\,d\rho\,dw\,d\phi$. Integrate over $\varepsilon<\rho<R_0$. The term $\rho\Delta\mu$ is the divergence of
+$\rho D\mu-\mu D\rho$; its flux at $\rho=R_0$ does not depend on $t$, and its flux at $\rho=\varepsilon$, where $\zeta$
+depends on $z$ only, is linear in $t$. The term $1/(2\rho^2)$ contributes a quantity independent of $t$. Therefore
+\[
+\frac{d^2}{dt^2}\int_{\rho<R_0}R_{g_t}\dd V_{g_t}\Big|_{0}=-2\pi^2\,\frac{d^2}{dt^2}\int\rho\,|D\Phi_t|^2\dd\rho\dd w\Big|_0 .
+\]
+The maps $\Phi_t$ and $\Phi_0\circ\psi_t^{-1}$, $\psi_t=\mathrm{id}+tV_c$, agree near the axis and for $\rho\ge R_0$ and have the
+same derivative at $t=0$. Their second derivatives therefore differ by a term which is the first variation of the energy at
+$\Phi_0$ along a compactly supported field away from the axis, and this vanishes by \eqref{eq:harm}. Near the axis both
+boundary terms in $F^{(t)}$ are linear in $t$. So the right side is $-2\pi^2q(V_c)$. Since $g_X$ is Ricci-flat, the first
+variation vanishes on compactly supported tensors, so the left side is $Q_0(h_0)$.
+\end{proof}
+
+\subsection{Removing the scalar curvature}\label{sec:scal}
+Put $\sigma_0=DR_{g_X}(h_0)$\phantomsection\label{def:sigma}, a smooth compactly supported function of $(\rho,z)$ which
+vanishes near the corners. Because $\sum c_i=0$, $\sigma_0$ has no Fourier mode in $z$ whose frequency is divisible by $3$; in
+particular its $z$-average vanishes. Let $\lambda$ be the bounded solution of $\Delta\lambda=e^{2\nu}\sigma_0/2$ on
+$\rho>0$ with $\lambda(0,z)=0$\phantomsection\label{def:lambda}. All its modes decay, so $|\lambda|+|D\lambda|\le Ce^{-\kappa\rho}$
+with $\kappa=2\pi/3$, and $\lambda=O(\rho)$ at the axis. Let $g_{\rm hor}=e^{2\nu}(d\rho^2+dz^2)$ and, with a cut-off
+$\chi_T(\rho)$ equal to $1$ for $\rho\le T$ and to $0$ for $\rho\ge T+1$, where $T>R_0$,\phantomsection\label{def:hT}
+\[
+h_T=h_0+2\chi_T\lambda\,g_{\rm hor}.
+\]
+
+\begin{lemma}\label{lem:hT}
+The tensor $h_T$ is Lipschitz with compact support, and
+\begin{enumerate}[label=(\roman*)]
+\item $Q_0(h_T)=Q_0(h_0)$;
+\item $DR_{g_X}(h_T)=\sigma_T:=-2e^{-2\nu}\big(2\chi_T'\partial_\rho\lambda+\chi_T''\lambda\big)$ in the sense of distributions;
+\item $\big|\int_X\sigma_T\psi\dd V\big|\le\eta(T)\,\|d\psi\|_{L^2(\{T<\rho<T+1\})}$ for every
+$\psi\in H^1(\{T<\rho<T+1\})$, where $\eta(T)=C\sqrt T\,e^{-\kappa T}$.\phantomsection\label{def:eta}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Near a point of a rod $g_{\rm hor}$ is bounded with derivative $O(1/\rho)$, while $\lambda=O(\rho)$. Near a corner $\lambda$ is
+harmonic and vanishes on both rods, so it is $\rho$ times a smooth function of $(\rho^2,z)$, that is $xy$ times a smooth
+function of $x^2,y^2$. Hence $h_T$ is Lipschitz. (i) \phantomsection\label{def:chid}Let $\chi_d$ vanish for $\rho<d$ and equal $1$ for $\rho>2d$. The metrics
+$g_t$ with $\nu$ replaced by $\nu+t\chi_d\chi_T\lambda$ have the same total scalar curvature as $g_t$, since the extra term is
+$-8\pi^2\int\rho\,\Delta(t\chi_d\chi_T\lambda)$, which vanishes for a function supported away from the axis. So
+$Q_0(h_0+2\chi_d\chi_T\lambda g_{\rm hor})=Q_0(h_0)$. As $d\to0$ these tensors tend to $h_T$ in $H^1$, because
+$|\lambda\,d\chi_d|$ is bounded on a set of vanishing volume. (ii) A change of $\mu$ by $t\lambda$ changes $R$ to first order by
+$-2e^{-2\nu}\Delta\lambda$, so $DR_{g_X}(2\lambda g_{\rm hor})=-\sigma_0$, and off the axis (ii) follows. Both sides are
+divergences of bounded fields across the axis, which has codimension at least two. (iii) Let $p(\rho,z)$ be the average\phantomsection\label{def:pavg} of
+$\psi$ over the torus. Then $\sigma_T\dd V=-2\rho\,(2\chi_T'\partial_\rho\lambda+\chi_T''\lambda)\,d\rho\,dz\,d\phi$, which
+vanishes outside $T<\rho<T+1$ and has vanishing $z$-integral for each $\rho$. So $p$ may be replaced by $p$ minus its
+$z$-average. Poincar\'e's inequality in $z$ and, with all integrals over $T<\rho<T+1$,
+$\int|dp|^2\dd V=4\pi^2\int\rho\,|Dp|^2\dd\rho\dd z\le\int|d\psi|^2\dd V$ give the claim.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:main}}\label{sec:proof}
+Let $g_k=\Lambda_kg_{Z^{(k)}}$, so $\Ric(g_k)=3\varepsilon_kg_k$ with $\varepsilon_k=1/\Lambda_k\to0$\phantomsection\label{def:gk}. The
+diameter of $g_k$ is $\sqrt{\Lambda_k}\,\diam Z^{(k)}$, and the eigenvalue estimate of Zhong and Yang \cite{ZY} for
+nonnegative Ricci curvature gives $\lambda_1(g_k)\ge\pi^2/\diam(g_k)^2=\varepsilon_k(9+o(1))$. So
+$\lambda_1(g_k)\ge8\varepsilon_k$ for large $k$.
+
+Write $c_Q=Q_0(h_0)$\phantomsection\label{def:cQ}, which is at least $\pi^2|c|^2$, and fix $T$ with $\frac43\eta(T)^2<c_Q/4$, uniformly for $|c|=1$. Carry
+$h_T$ to $Z^{(k)}$ by the maps realising the convergence and extend it by zero; call it $h_k$. Then
+$Q_{\varepsilon_k}(h_k)\to Q_0(h_T)=c_Q$. \phantomsection\label{def:uk}Decompose $h_k=\tau_k+\mathcal L_{Y_k}g_k+u_kg_k$ with $\tau_k$ transverse traceless
+\cite{York}. Applying $DR_{g_k}$, which annihilates $\tau_k$ and $\mathcal L_{Y_k}g_k$, and writing $\Delta_+$ for the nonnegative Laplacian
+and $W_k=\dv h_k-d\tr h_k$,
+\[
+(3\Delta_+-12\varepsilon_k)\,u_k=\dv W_k-3\varepsilon_k\tr h_k .
+\]
+Test this with $u'=u_k-\bar u_k$, the part of $u_k$ with mean zero. The left side gives
+$3\|du'\|^2-12\varepsilon_k\|u'\|^2\ge\frac32\|du'\|^2$. On the right, $W_k$ tends in $L^2$ to the corresponding field of
+$h_T$, which has compact support and divergence $\sigma_T$, and $\varepsilon_k\|u'\|=O(\sqrt{\varepsilon_k}\,\|du'\|)$. Let
+$\psi$ be $u'$ composed with the maps realising the convergence; for large $k$ it is defined where $\rho\le T+1$, a
+compact set which contains the support of $h_T$. The right side, integrated against $u'$, is therefore
+$\int_X\sigma_T\psi\dd V+o(1)\,\|du'\|$. Since the metrics converge on compact sets, Lemma~\ref{lem:hT}(iii) gives
+$\limsup\|du'\|\le\frac23\eta(T)$.
+
+The second variation at an Einstein metric vanishes on Lie derivatives and splits between transverse traceless and
+conformal directions, and $Q_\varepsilon(ug)=\int(3|du|^2-12\varepsilon u^2)$. Hence
+$Q_{\varepsilon_k}(h_k)=Q_{\varepsilon_k}(\tau_k)+Q_{\varepsilon_k}(u_kg_k)\le Q_{\varepsilon_k}(\tau_k)+3\|du'\|^2$, and so
+\[
+\liminf Q_{\varepsilon_k}(\tau_k)\ge c_Q-\tfrac43\eta(T)^2>0 .
+\]
+The convergence is uniform for $c$ on the unit circle of the plane $\sum c_i=0$, and $\tau_k$ depends linearly on $c$. So for
+large $k$ we obtain a two-dimensional space of transverse traceless tensors in $H^1$ on which $Q_{\varepsilon_k}$ is positive
+definite. The operator $\nabla^*\nabla-2\mathring R$ preserves transverse traceless tensors, and by the min-max principle it has at
+least two negative eigenvalues there, with smooth eigentensors. Since the scaling by $\Lambda_k$ does not affect the sign, this is
+the claim for $Z^{(k)}$. Pulling the tensors back to the universal cover $k\CP\#(2k+1)\bCP$ multiplies the integrals by $k+1$,
+and they remain transverse traceless. \qed
+
+\section{Open problems}\label{sec:open}
+
+\begin{enumerate}
+\item \emph{Small $k$.} Is the metric of \cite[Theorem 1.1]{Ozuch} on $k\CP\#(2k+1)\bCP$ unstable for every $k\ge2$, as
+conjectured in \cite{Ozuch}? Our argument gives no information for a fixed $k$: it uses only the limit
+$k\to\infty$, and Section~\ref{sec:transfer} needs $\varepsilon_k$ to be small.
+\item \emph{A threshold.} Find an explicit $k_0$. This needs a quantitative form of the convergence
+$(Z^{(k)},\Lambda_kg)\to X$, which we use without any rate.
+\item \emph{The index of the covers.} Does the number of negative directions of $k\CP\#(2k+1)\bCP$ grow linearly in $k$? The
+rescaled covers converge to the infinite cyclic cover of $X$, where one expects a whole band of negative directions. The step
+that fails for the covers as written is the eigenvalue bound: their diameters tend to $2\pi/3$, and Zhong--Yang gives only
+$\lambda_1\ge\frac94\varepsilon$, below the value $4\varepsilon$ that the argument needs.
+\item \emph{The second derivative.} Let $E(a)$ be the infimum\phantomsection\label{def:Ea} of the energy over maps with rod lengths $a$. Determine its second
+derivative at equal lengths, and whether $E$ is concave on the simplex of rod lengths. Theorem~\ref{thm:sign} gives only an
+upper bound at equal lengths: it rests on competitors for nearby rod lengths, which bound $E$ from above there and
+not from below.
+\end{enumerate}
+
+\section*{Acknowledgments}
+This work was done with AI agents, OpenAI Codex and Claude (Anthropic), connected to Math Brain
+\cite{MathBrainRepo,MathBrainPaper}, a research memory that Claude and Codex agents have built, and working inside
+the Brain Framework \cite{BrainFramework}.
+
+\section*{Code and data availability}
+\begin{sloppypar}
+The \LaTeX{} source, the PDF, the data file \texttt{cert.npz}, the two programs \texttt{verify.py} and
+\texttt{check\_impl2.py} (Python 3 with NumPy), their output (\texttt{verify.log}, \texttt{check\_impl2.log}), and the program
+\texttt{make\_figures.py} that draws the figures (NumPy and Matplotlib) are available at
+\url{https://github.com/yspennstate/linear-instability-hexagon-einstein-quotients}. The programs are run as
+\texttt{python3 verify.py cert.npz} and \texttt{python3 check\_impl2.py cert.npz --controls}. Math Brain is described at
+\url{https://github.com/yspennstate/math-brain-public}, and its research atlas is at
+\url{https://yspennstate.github.io/math-brain/}.
+\end{sloppypar}
+
+\section*{Funding}
+This work was supported by the European Research Council (ERC) under the European Union's Horizon Europe research
+and innovation program (grant agreement No.~101041711). It was also supported by Convex Nexus Capital, by the
+Israel Science Foundation (ISF Grant 4101/25), and by Axia through the BRAG Research Partnership. Computational
+resources were provided in part by Google Cloud through its education credits program (credit 530550103). The use
+of Claude in this work was supported by Anthropic through its AI for Science program.
+
+\section*{Declaration of competing interest}
+The author holds equity in Convex Nexus Capital and has a management role at Convex Nexus Capital. Convex Nexus
+Capital is included in the funding declaration above.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+This paper is part of a broader research project on AI proving mathematical problems. The author chose the
+research direction, asked for the work and directed it.
+
+\emph{Discovery.} On December 26, 2026, a Claude Sonnet 5.6 (Anthropic) agent wrote the argument reducing the instability
+of the quotients for large $k$ to the sign of a second derivative on the limit space, and computed that sign numerically.
+
+\emph{Proofs.} On December 26 and 27, further Claude Sonnet 5.6 agents refereed that argument and wrote out the passage
+from the limit space to the quotients, and a Claude Sonnet 5.6 agent devised and ran the interval arithmetic proof of the
+sign.
+
+\emph{Refereeing and checks.} On December 27 another Claude Sonnet 5.6 agent refereed the proof of the sign by hand and
+proved that the harmonic map of the limit space minimises the energy; a Claude Sonnet
+5.6 agent wrote the second program from a written description of the inequality, without access to the first program; and
+an OpenAI Codex agent (GPT-6.3) refereed the proof, gave its own argument for the minimality and replayed the computation
+of the second program.
+
+\emph{Drafting.} On December 31, 2026, a Claude Sonnet 5.6 agent wrote this paper, ran both programs again, and checked
+the derivations.
+
+The computations are in Python with NumPy, and the figures are drawn with Matplotlib. These checks are by AI agents.
+They are not human peer review, and no proof assistant was used. The construction of the metrics and the description of
+their limits are due to Ozuch and are cited where used; what is added here is the sign on the limit space and the passage
+from it to the quotients.
+The author takes full responsibility for the content.
+
+\begin{sloppypar}
+\begin{thebibliography}{99}
+\bibitem{Besse} \raggedright A.~L.~Besse, \emph{Einstein manifolds}, Ergebnisse der Mathematik und ihrer Grenzgebiete (3) \textbf{10}, Springer, 1987.
+\bibitem{Ozuch} \raggedright T.~Ozuch, \emph{Positive Einstein metrics on infinitely many four-manifolds}, 2026. \url{https://arxiv.org/abs/2610.08052}
+\bibitem{BO} \raggedright O.~Biquard and T.~Ozuch, \emph{Instability of conformally K\"ahler, Einstein metrics}, 2023. \url{https://arxiv.org/abs/2310.10109}
+\bibitem{Sturm} \raggedright K.-T.~Sturm, \emph{Probability measures on metric spaces of nonpositive curvature}, in: Heat kernels and analysis on manifolds, graphs, and metric spaces, Contemp. Math. \textbf{338}, Amer. Math. Soc., 2003, 357--390.
+\bibitem{York} \raggedright J.~W.~York, \emph{Conformally invariant orthogonal decomposition of symmetric tensors on Riemannian manifolds and the initial-value problem of general relativity}, J. Math. Phys. \textbf{14} (1973), 456--464.
+\bibitem{ZY} \raggedright J.~Q.~Zhong and H.~C.~Yang, \emph{On the estimate of the first eigenvalue of a compact Riemannian manifold}, Sci. Sinica Ser. A \textbf{27} (1984), 1265--1273.
+\bibitem{MathBrainRepo} \raggedright Y.~Shmalo, \emph{Math research brain}, public description of the method, 2026, \url{https://github.com/yspennstate/math-brain-public}
+\bibitem{MathBrainPaper} \raggedright Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical research}, 2026. \url{https://doi.org/10.5281/zenodo.24156239}
+\bibitem{BrainFramework} \raggedright Y.~Shmalo, \emph{Brain Framework}, public description of the method, 2026, \url{https://github.com/yspennstate/brain-framework-public}
+\end{thebibliography}
+\end{sloppypar}
+
+\clearpage
+\section*{Table of notation}\label{sec:notation}
+\begingroup\small\pdflinkmargin=0pt\relax\setlength{\tabcolsep}{6pt}\renewcommand{\arraystretch}{1.85}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.19\textwidth}>{\raggedright\arraybackslash}p{0.47\textwidth}>{\raggedright\arraybackslash}p{0.11\textwidth}>{\raggedright\arraybackslash}p{0.09\textwidth}}
+Symbol & Meaning & Section & Defined on\\ \hline\endhead
+$k$, $k_0$ & index of the family; threshold in the theorem & \mbox{\hyperref[sec:intro]{\S\ref*{sec:intro}}} (p.~\pageref*{sec:intro}) & \mbox{\hyperref[def:unstable]{p.~\pageref*{def:unstable}}}\\
+$\CP$, $\bCP$, $S^2$ & complex projective plane, the same with reversed orientation, two-sphere & \mbox{\hyperref[sec:intro]{\S\ref*{sec:intro}}} (p.~\pageref*{sec:intro}) & \mbox{\hyperref[def:unstable]{p.~\pageref*{def:unstable}}}\\
+$\tau$, $\mathring R$ & transverse traceless tensor; curvature acting on symmetric tensors & \mbox{\hyperref[sec:intro]{\S\ref*{sec:intro}}} (p.~\pageref*{sec:intro}) & \mbox{\hyperref[def:unstable]{p.~\pageref*{def:unstable}}}\\
+$Z^{(k)}$, $\Z_{k+1}$, $\pi_1$, $b_2$ & Ozuch's Einstein quotient, its fundamental group and second Betti number & \mbox{\hyperref[sec:intro]{\S\ref*{sec:intro}}} (p.~\pageref*{sec:intro}) & \mbox{\hyperref[def:Zk]{p.~\pageref*{def:Zk}}}\\
+$\Ric$, $\Rm$, $\diam$, $\tr$, $\dv$, $d$ & Ricci tensor, curvature tensor, diameter, trace, divergence, differential & \mbox{\hyperref[sec:intro]{\S\ref*{sec:intro}}} (p.~\pageref*{sec:intro}) & \mbox{\hyperref[def:unstable]{p.~\pageref*{def:unstable}}}\\
+$\Lambda_k$, $c_k$, $g_{Z^{(k)}}$ & maximal curvature of $Z^{(k)}$ (times $3/L$ after rescaling), base points, Einstein metric & \mbox{\hyperref[sec:limit]{\S\ref*{sec:limit}}} (p.~\pageref*{sec:limit}) & \mbox{\hyperref[def:Lk]{p.~\pageref*{def:Lk}}}\\
+$X$, $g_X$, $c$, $T^2$ & limit manifold, its metric, base point, torus acting on it & \mbox{\hyperref[sec:limit]{\S\ref*{sec:limit}}} (p.~\pageref*{sec:limit}) & \mbox{\hyperref[def:gX]{p.~\pageref*{def:gX}}}\\
+$\rho$, $z$, $\nu$, $\phi_i$, $\phi_j$, $L$ & Weyl coordinates, conformal factor $e^{2\nu}$, angles, period in $z$ & \mbox{\hyperref[sec:limit]{\S\ref*{sec:limit}}} (p.~\pageref*{sec:limit}) & \mbox{\hyperref[def:gX]{p.~\pageref*{def:gX}}}\\
+$\Phi_0$, $\Phi_{0,ij}$, $D$ & torus metric of determinant one; derivative $(\partial_\rho,\partial_z)$ & \mbox{\hyperref[sec:limit]{\S\ref*{sec:limit}}} (p.~\pageref*{sec:limit}) & \mbox{\hyperref[def:gX]{p.~\pageref*{def:gX}}}\\
+$\bHH$, $|\cdot|$, $\langle\cdot,\cdot\rangle$, $\Phi$ & hyperbolic plane of unimodular positive matrices, its norm and inner product, a point or map & \mbox{\hyperref[sec:limit]{\S\ref*{sec:limit}}} (p.~\pageref*{sec:limit}) & \mbox{\hyperref[def:H]{p.~\pageref*{def:H}}}\\
+$e_1$, $e_2$, $v_0$, $v_1$, $v_2$, $v_j$, $A$, $A\cdot\Phi$ & basis of $\R^2$, rod vectors, the matrix rotating them and its action & \mbox{\hyperref[sec:limit]{\S\ref*{sec:limit}}} (p.~\pageref*{sec:limit}) & \mbox{\hyperref[def:vj]{p.~\pageref*{def:vj}}}\\
+$I_j$, $x$, $y$, $z_c$, $C$, $\hat G$ & rod, corner coordinates, corner position, the matrix diag$(x,y)$ and smooth Gram factor & \mbox{\hyperref[sec:limit]{\S\ref*{sec:limit}}} (p.~\pageref*{sec:limit}) & \mbox{\hyperref[def:Ij]{p.~\pageref*{def:Ij}}}\\
+$o$, $m$, $n$ & centre of $\bHH$ and the integer form defining it & \mbox{\hyperref[sec:limit]{\S\ref*{sec:limit}}} (p.~\pageref*{sec:limit}) & \mbox{\hyperref[def:o]{p.~\pageref*{def:o}}}\\
+$\beta_j$, $\beta_0$, $\beta_1$, $\beta_2$ & Busemann functions of the rods & \mbox{\hyperref[sec:limit]{\S\ref*{sec:limit}}} (p.~\pageref*{sec:limit}) & \mbox{\hyperref[def:beta]{p.~\pageref*{def:beta}}}\\
+$u$, $\Phi_u$, $\Phi_z$ & $\log\rho$ and the derivatives of a map & \mbox{\hyperref[sec:energy]{\S\ref*{sec:energy}}} (p.~\pageref*{sec:energy}) & \mbox{\hyperref[def:u]{p.~\pageref*{def:u}}}\\
+$F_a$, $F_b$, $F$, $a$, $b$, $j$ & renormalised energy, its truncation levels, rod index & \mbox{\hyperref[sec:energy]{\S\ref*{sec:energy}}} (p.~\pageref*{sec:energy}) & \mbox{\hyperref[def:F]{p.~\pageref*{def:F}}}\\
+$C$ & constant which may change from line to line & \mbox{\hyperref[sec:energy]{\S\ref*{sec:energy}}} (p.~\pageref*{sec:energy}) & \mbox{\hyperref[def:F]{p.~\pageref*{def:F}}}\\
+$\xi$, $F_a^b$, $\delta(u,z)$, $\omega_0$, $\omega_1$, $a_0$, $a_n$ & geodesic field from $\Phi_0$ to $\Phi$, truncated energy, distance, square integrable errors, levels & \mbox{\hyperref[sec:energy]{\S\ref*{sec:energy}}} (p.~\pageref*{sec:energy}) & \mbox{\hyperref[def:xi]{p.~\pageref*{def:xi}}}\\
+$\Pi$, $d\Phi$, $\|\cdot\|$ & parallel transport, derivative $(\Phi_u,e^u\Phi_z)$, norm in $L^2(du\,dz)$ & \mbox{\hyperref[sec:energy]{\S\ref*{sec:energy}}} (p.~\pageref*{sec:energy}) & \mbox{\hyperref[def:dPhi]{p.~\pageref*{def:dPhi}}}\\
+$g_s$, $g_0$, $g_1$, $s$, $l$, $e_s$, $d_s$, $J_s$, $J_0$, $J_1$, $J$ & geodesic homotopy, its length, energy density, convexity defect, Jacobi field & \mbox{\hyperref[sec:energy]{\S\ref*{sec:energy}}} (p.~\pageref*{sec:energy}) & \mbox{\hyperref[def:gs]{p.~\pageref*{def:gs}}}\\
+$\xi_0$, $\xi_1$, $k$, $\kappa$, $r(l)$ & end values of $J$, $k=l/\sinh l$, admissible constant, comparison function (in Lemma~\ref{lem:quant}) & \mbox{\hyperref[sec:energy]{\S\ref*{sec:energy}}} (p.~\pageref*{sec:energy}) & \mbox{\hyperref[def:gs]{p.~\pageref*{def:gs}}}\\
+$V$, $Y$, $Z$, $\psi_t$, $t$, $\mathrm{id}$, $R_0$, $\rho_1$ & deformation of the half cylinder, its components, flow, parameter and radii & \mbox{\hyperref[sec:moving]{\S\ref*{sec:moving}}} (p.~\pageref*{sec:moving}) & \mbox{\hyperref[def:V]{p.~\pageref*{def:V}}}\\
+$q(V)$, $F^{(t)}$ & second derivative of the energy along $V$ with the moved rods & \mbox{\hyperref[sec:moving]{\S\ref*{sec:moving}}} (p.~\pageref*{sec:moving}) & \mbox{\hyperref[def:q]{p.~\pageref*{def:q}}}\\
+$P_1$, $P_2$, $P_a$, $P_b$ & derivatives $\Phi_{0,u}$ and $\rho\,\Phi_{0,z}$ & \mbox{\hyperref[sec:moving]{\S\ref*{sec:moving}}} (p.~\pageref*{sec:moving}) & \mbox{\hyperref[def:P]{p.~\pageref*{def:P}}}\\
+$\alpha$, $\beta$, $\gamma$, $\delta$, $\eta$ & derivatives of $Y$ and $Z$, and $Y/\rho$ & \mbox{\hyperref[sec:moving]{\S\ref*{sec:moving}}} (p.~\pageref*{sec:moving}) & \mbox{\hyperref[def:abc]{p.~\pageref*{def:abc}}}\\
+$M$, $M_{ab}$, $M_{11}$, $M_{12}$, $M_{22}$, $M_{21}$ & matrix of the quadratic form $q$ & \mbox{\hyperref[sec:moving]{\S\ref*{sec:moving}}} (p.~\pageref*{sec:moving}) & \mbox{\hyperref[def:M]{p.~\pageref*{def:M}}}\\
+$D_t$, $\Theta$, $H_{ab}$, $H$, $I$ & Jacobian of the flow, its derivative, Gram matrix of $P_1,P_2$, identity & \mbox{\hyperref[sec:moving]{\S\ref*{sec:moving}}} (p.~\pageref*{sec:moving}) & \mbox{\hyperref[def:Dt]{p.~\pageref*{def:Dt}}}\\
+\texttt{cert.npz} & data file with mesh, nodal values and deformation & \mbox{\hyperref[sec:moving]{\S\ref*{sec:moving}}} (p.~\pageref*{sec:moving}) & \mbox{\hyperref[def:cert]{p.~\pageref*{def:cert}}}\\
+$\tilde\Phi$, $A_1$, $A_2$, $A_a$, $E_a$, $E_b$, $E_1$, $E_2$, $E$, $\|E\|$, $T_{\tilde\Phi}\bHH$ & comparison map, arbitrary field, error of $d\Phi_0$ from it, tangent plane & \mbox{\hyperref[sec:split]{\S\ref*{sec:split}}} (p.~\pageref*{sec:split}) & \mbox{\hyperref[def:Atil]{p.~\pageref*{def:Atil}}}\\
+$\mu_M$ & largest eigenvalue of $M$, or zero & \mbox{\hyperref[sec:split]{\S\ref*{sec:split}}} (p.~\pageref*{sec:split}) & \mbox{\hyperref[def:mu]{p.~\pageref*{def:mu}}}\\
+$\delta_*$ & distance of $d\tilde\Phi$ from $A$ & \mbox{\hyperref[sec:split]{\S\ref*{sec:split}}} (p.~\pageref*{sec:split}) & \mbox{\hyperref[def:delta]{p.~\pageref*{def:delta}}}\\
+$L$, $U$ & lower bound for $F(\Phi_0)$ and upper bound for $F(\tilde\Phi)$ & \mbox{\hyperref[sec:split]{\S\ref*{sec:split}}} (p.~\pageref*{sec:split}) & \mbox{\hyperref[def:LU]{p.~\pageref*{def:LU}}}\\
+$e_*$ & bound for $\|E\|$ & \mbox{\hyperref[sec:split]{\S\ref*{sec:split}}} (p.~\pageref*{sec:split}) & \mbox{\hyperref[def:e]{p.~\pageref*{def:e}}}\\
+$u_i$, $i$ & mesh in $u$ and its index; $i$ is also the point of the upper half plane & \mbox{\hyperref[sec:upper]{\S\ref*{sec:upper}}} (p.~\pageref*{sec:upper}) & \mbox{\hyperref[def:upper]{p.~\pageref*{def:upper}}}\\
+$p(z)$, $p'$, $s$, $\chi$, $c$, $a$ & trace at $u=a$, its derivative, depth below $a$, ramp function, nearest corner, cut level $-12$ & \mbox{\hyperref[sec:upper]{\S\ref*{sec:upper}}} (p.~\pageref*{sec:upper}) & \mbox{\hyperref[def:p]{p.~\pageref*{def:p}}}\\
+$h_j$, $z_j$, $u_{i+1}$ & cell widths and nodes & \mbox{\hyperref[sec:lower]{\S\ref*{sec:lower}}} (p.~\pageref*{sec:lower}) & \mbox{\hyperref[def:hj]{p.~\pageref*{def:hj}}}\\
+$q_{ij}$, $q_{i+1,j}$, $\mu_i$, $\mu_0$, $\mu_m$, $Z_i$, $H$, $m(t)$ & cell barycentres, weights in $u$, their masses, step $1/16$, first cell weight & \mbox{\hyperref[sec:lower]{\S\ref*{sec:lower}}} (p.~\pageref*{sec:lower}) & \mbox{\hyperref[def:qij]{p.~\pageref*{def:qij}}}\\
+$w_j$, $K_{j-1}$, $c_j$, $s$ & coupling weights, chosen coefficients, relative position in a cell & \mbox{\hyperref[sec:lower]{\S\ref*{sec:lower}}} (p.~\pageref*{sec:lower}) & \mbox{\hyperref[def:cj]{p.~\pageref*{def:cj}}}\\
+$\bar x$ & mean of $u$ on the first cell & \mbox{\hyperref[sec:lower]{\S\ref*{sec:lower}}} (p.~\pageref*{sec:lower}) & \mbox{\hyperref[def:xbar]{p.~\pageref*{def:xbar}}}\\
+$G$, $q$, $q^*$, $q_k$ & discrete convex energy, an array of points, its minimiser & \mbox{\hyperref[sec:lower]{\S\ref*{sec:lower}}} (p.~\pageref*{sec:lower}) & \mbox{\hyperref[def:G]{p.~\pageref*{def:G}}}\\
+$\mathcal E$, $\mathcal E_j$, $\mathcal B$, $\mathcal V$, $p$, $i_*$, $w^j$ & edge energy, boundary sum, known bound, fixed node, fixed row, cube roots of unity & \mbox{\hyperref[sec:lower]{\S\ref*{sec:lower}}} (p.~\pageref*{sec:lower}) & \mbox{\hyperref[def:coer]{p.~\pageref*{def:coer}}}\\
+$R_*$, $K_*$, $S$, $S_*$ & constants of the coercivity estimate and square root of the edge energy & \mbox{\hyperref[sec:lower]{\S\ref*{sec:lower}}} (p.~\pageref*{sec:lower}) & \mbox{\hyperref[def:coer]{p.~\pageref*{def:coer}}}\\
+$V_0$, $V_1$, $V_2$, $V_c$, $c_0$, $c_1$, $c_2$, $c_i$, $c$, $B$ & translates of $V$, combinations with coefficients adding to zero, cross term & \mbox{\hyperref[sec:all]{\S\ref*{sec:all}}} (p.~\pageref*{sec:all}) & \mbox{\hyperref[def:Vc]{p.~\pageref*{def:Vc}}}\\
+$Q_\varepsilon$, $Q_0$, $R_g$, $V_g$, $h$, $\varepsilon$ & second variation of $\int(R-6\varepsilon)\,dV$, scalar curvature, volume, direction & \mbox{\hyperref[sec:transfer]{\S\ref*{sec:transfer}}} (p.~\pageref*{sec:transfer}) & \mbox{\hyperref[def:Q]{p.~\pageref*{def:Q}}}\\
+$f_d$, $d$, $\zeta$, $c$ & smoothing of $Z$ near the corners, its scale, smoothed component, coefficients & \mbox{\hyperref[sec:pert]{\S\ref*{sec:pert}}} (p.~\pageref*{sec:pert}) & \mbox{\hyperref[def:fd]{p.~\pageref*{def:fd}}}\\
+$N$, $\mathfrak{sl}$ & traceless matrix field rotating the fibres & \mbox{\hyperref[sec:pert]{\S\ref*{sec:pert}}} (p.~\pageref*{sec:pert}) & \mbox{\hyperref[def:N]{p.~\pageref*{def:N}}}\\
+$g_t$, $h_0$ & family of metrics on $X$ and its derivative at $t=0$ & \mbox{\hyperref[sec:pert]{\S\ref*{sec:pert}}} (p.~\pageref*{sec:pert}) & \mbox{\hyperref[def:gt]{p.~\pageref*{def:gt}}}\\
+$w$, $\nu_t$, $\Phi_t$, $\mu$, $\Psi$, $\Delta$, $R$, $\varepsilon$ & coordinate $z+t\zeta$, transported data, a general toric metric, flat Laplacian, scalar curvature, inner radius & \mbox{\hyperref[sec:pert]{\S\ref*{sec:pert}}} (p.~\pageref*{sec:pert}) & \mbox{\hyperref[def:w]{p.~\pageref*{def:w}}}\\
+$\sigma_0$, $DR$ & linearised scalar curvature of $h_0$ & \mbox{\hyperref[sec:scal]{\S\ref*{sec:scal}}} (p.~\pageref*{sec:scal}) & \mbox{\hyperref[def:sigma]{p.~\pageref*{def:sigma}}}\\
+$\lambda$, $\kappa$, $g_{\rm hor}$ & conformal correction, decay rate $2\pi/3$, horizontal metric & \mbox{\hyperref[sec:scal]{\S\ref*{sec:scal}}} (p.~\pageref*{sec:scal}) & \mbox{\hyperref[def:lambda]{p.~\pageref*{def:lambda}}}\\
+$h_T$, $\chi_T$, $\chi_T'$, $\chi_T''$, $T$, $\sigma_T$ & truncated perturbation, cut-off and its radius, remaining scalar curvature & \mbox{\hyperref[sec:scal]{\S\ref*{sec:scal}}} (p.~\pageref*{sec:scal}) & \mbox{\hyperref[def:hT]{p.~\pageref*{def:hT}}}\\
+$\eta(T)$, $\psi$, $H^1$ & error bound, test function, Sobolev space & \mbox{\hyperref[sec:scal]{\S\ref*{sec:scal}}} (p.~\pageref*{sec:scal}) & \mbox{\hyperref[def:eta]{p.~\pageref*{def:eta}}}\\
+$\chi_d$ & cut-off near the axis & \mbox{\hyperref[sec:scal]{\S\ref*{sec:scal}}} (p.~\pageref*{sec:scal}) & \mbox{\hyperref[def:chid]{p.~\pageref*{def:chid}}}\\
+$p(\rho,z)$ & average of $\psi$ over the torus & \mbox{\hyperref[sec:scal]{\S\ref*{sec:scal}}} (p.~\pageref*{sec:scal}) & \mbox{\hyperref[def:pavg]{p.~\pageref*{def:pavg}}}\\
+$g_k$, $\varepsilon_k$, $\lambda_1$ & rescaled quotient metric, its Einstein constant and first eigenvalue & \mbox{\hyperref[sec:proof]{\S\ref*{sec:proof}}} (p.~\pageref*{sec:proof}) & \mbox{\hyperref[def:gk]{p.~\pageref*{def:gk}}}\\
+$c_Q$, $T$, $h_k$ & value of the second variation on the limit, chosen radius, transplanted tensor & \mbox{\hyperref[sec:proof]{\S\ref*{sec:proof}}} (p.~\pageref*{sec:proof}) & \mbox{\hyperref[def:cQ]{p.~\pageref*{def:cQ}}}\\
+$\tau_k$, $u_k$, $Y_k$, $W_k$, $u'$, $\bar u_k$, $\Delta_+$ & parts of $h_k$, field of its divergence, mean free part, nonnegative Laplacian & \mbox{\hyperref[sec:proof]{\S\ref*{sec:proof}}} (p.~\pageref*{sec:proof}) & \mbox{\hyperref[def:uk]{p.~\pageref*{def:uk}}}\\
+$E(a)$ & minimal energy with rod lengths $a$ & \mbox{\hyperref[sec:open]{\S\ref*{sec:open}}} (p.~\pageref*{sec:open}) & \mbox{\hyperref[def:Ea]{p.~\pageref*{def:Ea}}}\\
+\end{longtable}
+\endgroup
+
+\end{document}
