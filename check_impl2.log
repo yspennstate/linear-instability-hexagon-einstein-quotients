@@ -1,0 +1,56 @@
+info mesh: nz=342, min h=0.00025624, max h=0.0333257, MV=[80, 96, 112, 128, 144, 156, 166, 174, 180, 185, 189, 193, 197, 200, 203]
+info wrap: max dist(last column, column 0)=0.008887 ; max dist(column 0, column 1)=0.008887
+info symmetry (not used): max dist(Pu(z+1), T Pu(z))=2e-11 ; with T^2 instead: 22.32
+info self-test formula for M vs finite differences: max error 6.64e-06
+info self-tests passed
+info max of c_j w_j + c_{j-1} K_{j-1} <= 1.000000000233
+info grad G test: finite difference 51309.85535, formula 51309.85523
+info G(q)=3.664316851202  gradient correction <= 4.04923e-05  max|grad| <= 1.41e-11  max distance bound 1.353e+04
+info trace quadrature error bound 6.92e-10
+CONTROL[Y=0] info M pointwise vs finite differences: worst relative error 1.78e-07
+CONTROL[Y=0] info quadrature of finite-difference M: int M:G(A)=0.6023499061  ||MA||^2=1.328977919
+CONTROL[Y=0] info largest eigenvalue of M seen at sample points (u>a): 5.647147362
+CONTROL[Y=0] info fixed diagonal 0: U=3.6799360194 delta^2=0.000973118 rhs=1.1506274
+CONTROL[Y=0] info fixed diagonal 1: U=3.6799360194 delta^2=0.000973118 rhs=1.1506274
+CONTROL[Y=0] info A constant per cell (on the support of V): delta^2=0.00497673 rhs=1.3132616
+CONTROL[Y=0] L            3.66427635830125
+CONTROL[Y=0] U            3.67940422114446
+CONTROL[Y=0] delta^2      0.000950641421183132
+CONTROL[Y=0] ||E||        0.165567158743684
+CONTROL[Y=0] int M:G(A)   0.602349997174569
+CONTROL[Y=0] ||MA||^2     1.32897791796026
+CONTROL[Y=0] Lambda       5.66015628855604
+CONTROL[Y=0] right side   1.13924490220477
+CONTROL[Y=0] VERDICT NOT-ESTABLISHED 1.139244902204765
+info trace quadrature error bound 6.92e-10
+CONTROL[perturbed Pu] info M pointwise vs finite differences: worst relative error 4.15e-07
+CONTROL[perturbed Pu] info quadrature of finite-difference M: int M:G(A)=151.6387127  ||MA||^2=382.9673618
+CONTROL[perturbed Pu] info largest eigenvalue of M seen at sample points (u>a): 3.5469888
+CONTROL[perturbed Pu] info fixed diagonal 0: U=1727.8668436535 delta^2=0.00998352 rhs=9452.544
+CONTROL[perturbed Pu] info fixed diagonal 1: U=1727.8668436535 delta^2=0.00998352 rhs=9452.544
+CONTROL[perturbed Pu] info A constant per cell (on the support of V): delta^2=0.016911 rhs=9463.6373
+CONTROL[perturbed Pu] L            3.66427635830125
+CONTROL[perturbed Pu] U            1727.86336417654
+CONTROL[perturbed Pu] delta^2      0.00976169187357799
+CONTROL[perturbed Pu] ||E||        45.5854905956195
+CONTROL[perturbed Pu] int M:G(A)   151.638715287203
+CONTROL[perturbed Pu] ||MA||^2     382.967361391101
+CONTROL[perturbed Pu] Lambda       3.61701537000219
+CONTROL[perturbed Pu] right side   9452.1055609406
+CONTROL[perturbed Pu] VERDICT NOT-ESTABLISHED 9452.105560940603
+info trace quadrature error bound 6.92e-10
+info M pointwise vs finite differences: worst relative error 4.15e-07
+info quadrature of finite-difference M: int M:G(A)=-0.9507402632  ||MA||^2=0.6461834298
+info largest eigenvalue of M seen at sample points (u>a): 3.5469888
+info fixed diagonal 0: U=3.6799360194 delta^2=0.000973118 rhs=-0.57787741
+info fixed diagonal 1: U=3.6799360194 delta^2=0.000973118 rhs=-0.57787741
+info A constant per cell (on the support of V): delta^2=0.00497673 rhs=-0.46947693
+L            3.66427635830125
+U            3.67940422114446
+delta^2      0.000950641421183132
+||E||        0.165567158743684
+int M:G(A)   -0.950740198179795
+||MA||^2     0.646183419014667
+Lambda       3.61701537000219
+right side   -0.585404730313954
+VERDICT NEGATIVE -0.58540473031395368
